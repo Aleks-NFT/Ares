@@ -85,6 +85,8 @@ class MainActivity : BaseActivity() {
     val onURLClick: (String) -> Unit = {
         if (it.startsWith("http")) {
             openInBrowser(Uri.parse(it))
+        } else if (it.startsWith("tel:") || it.startsWith("mailto:")) {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(it)))
         } else if (isImage(it)) {
             startActivity(Intent(this, ImageViewActivity::class.java).apply {
                 putExtra("URL", it)
