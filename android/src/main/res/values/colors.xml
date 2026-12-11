@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Палітра «Арес»: чорний, золото, червоний (з BRAND_NOTES) -->
+    <color name="colorPrimary">#0A0A0B</color>
+    <color name="colorPrimaryDark">#000000</color>
+    <color name="colorAccent">#B50E10</color>
+    <color name="colorUaYellow">#EA9A32</color>
+    <color name="colorImageTint">#FF000000</color>
+    <color name="colorAccentLight">#EA9A32</color>
+    <color name="colorLink">#B50E10</color>
+</resources>
