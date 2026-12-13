@@ -28,6 +28,29 @@
     <string name="credits">Джерела та ліцензія</string>
     <string name="appendix">Додатки</string>
 
+    <string name="tools">Інструменти (офлайн)</string>
+    <string name="tool_tourniquet">Таймер турнікета</string>
+    <string name="tool_metronome">Метроном СЛР</string>
+    <string name="tool_cards">Картки швидкого доступу</string>
+    <string name="tool_utm">Калькулятор UTM</string>
+    <string name="tool_checklists">Чеклісти готовності</string>
+    <string name="tool_start">Старт</string>
+    <string name="tool_stop">Стоп</string>
+    <string name="tool_reset">Скинути</string>
+    <string name="tool_calculate">Обчислити</string>
+    <string name="tourniquet_time_recorded">Час накладання турнікета зафіксовано. Запишіть його також маркером на лобі пораненого.</string>
+    <string name="tourniquet_hint">При масивній кровотечі на кінцівці накладіть сертифікований турнікет «високо і туго» та зафіксуйте час.</string>
+    <string name="metronome_110">Темп компресій СЛР: ~110 ударів/хв (30:2)</string>
+    <string name="card_morse">Азбука Морзе</string>
+    <string name="card_nato">Радіоалфавіт НАТО</string>
+    <string name="card_beaufort">Шкала Бофорта</string>
+    <string name="card_distress">Сигнали лиха</string>
+    <string name="utm_error">Невірні координати (широта −80…84, довгота −180…180)</string>
+    <string name="checklist_home">Дім</string>
+    <string name="checklist_kit">Тривожна валіза</string>
+    <string name="checklist_auto">Автомобіль</string>
+    <string name="checklist_position">Позиція</string>
+
     <!-- Друк -->
     <string name="print">Друк</string>
     <string name="print_all">Друк (усе)</string>

@@ -205,6 +205,8 @@ class MainActivity : BaseActivity() {
     }
 
     private val optionsMap = mapOf(
+            menu_tools to { startActivity(Intent(this, ToolsActivity::class.java)) },
+
             menu_settings to { startActivity(Intent(this, PreferenceActivity::class.java)) },
 
             menu_print to {
