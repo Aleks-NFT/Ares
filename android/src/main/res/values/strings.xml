@@ -7,6 +7,9 @@
     <string name="introduction">Вступ</string>
     <string name="ares">Проєкт «Арес» · 1512</string>
     <string name="drones">Безпека від дронів</string>
+    <string name="first60">Перші 60 секунд</string>
+    <string name="cbrn">РХБ-захист</string>
+    <string name="digital_security">Цифрова безпека у війні</string>
     <string name="air_raid">Обстріли й повітряна тривога</string>
     <string name="mines">Мінна небезпека</string>
     <string name="basic_medicine">Домедична допомога (MARCH)</string>

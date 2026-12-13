@@ -16,9 +16,12 @@ data class NavigationEntryWithId(val id: Int,
 
 val navigationEntryMap = arrayOf(
         NavigationEntry("Introduction", R.string.introduction, R.drawable.ic_info_outline),
+        NavigationEntry("First60", R.string.first60, R.drawable.ic_flash_on),
         NavigationEntry("Ares", R.string.ares, R.drawable.ic_people),
         NavigationEntry("Medicine", R.string.basic_medicine, R.drawable.ic_healing),
         NavigationEntry("Drones", R.string.drones, R.drawable.ic_remove_red_eye),
+        NavigationEntry("CBRN", R.string.cbrn, R.drawable.ic_warning),
+        NavigationEntry("DigitalSecurity", R.string.digital_security, R.drawable.ic_security),
         NavigationEntry("Mines", R.string.mines, R.drawable.ic_warning),
         NavigationEntry("Shelter", R.string.shelter, R.drawable.ic_store),
         NavigationEntry("AirRaid", R.string.air_raid, R.drawable.ic_security),
