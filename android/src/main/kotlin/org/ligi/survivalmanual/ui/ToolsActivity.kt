@@ -198,7 +198,7 @@ class ToolsActivity : AppCompatActivity() {
         val ep2 = e2 / (1 - e2)
         val latR = Math.toRadians(lat)
         val lonR = Math.toRadians(lon)
-        val lonOrR = Math.toRadians(lonOrigin)
+        val lonOrR = Math.toRadians(lonOrigin.toDouble())
         val N = a / sqrt(1 - e2 * sin(latR) * sin(latR))
         val T = tan(latR) * tan(latR)
         val C = ep2 * cos(latR) * cos(latR)
