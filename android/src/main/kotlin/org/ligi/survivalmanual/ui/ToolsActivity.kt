@@ -192,7 +192,7 @@ class ToolsActivity : AppCompatActivity() {
         val zone = floor((lon + 180) / 6).toInt() + 1
         val lonOrigin = (zone - 1) * 6 - 180 + 3
         val a = 6378137.0
-        val f = 1 / 298.257223563
+        val f = 1.0 / 298.257223563
         val k0 = 0.9996
         val e2 = f * (2 - f)
         val ep2 = e2 / (1 - e2)
