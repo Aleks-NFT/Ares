@@ -10,6 +10,9 @@
     <string name="first60">Перші 60 секунд</string>
     <string name="cbrn">РХБ-захист</string>
     <string name="digital_security">Цифрова безпека у війні</string>
+    <string name="evacuation">Евакуація</string>
+    <string name="comms_discipline">Дисципліна зв'язку</string>
+    <string name="heat">Спека</string>
     <string name="air_raid">Обстріли й повітряна тривога</string>
     <string name="mines">Мінна небезпека</string>
     <string name="basic_medicine">Домедична допомога (MARCH)</string>
