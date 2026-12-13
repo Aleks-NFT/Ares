@@ -8,7 +8,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.view.ViewGroup.LayoutParams
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.Chronometer
@@ -19,12 +18,8 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import org.ligi.survivalmanual.R
-import kotlin.math.abs
-import kotlin.math.atan
 import kotlin.math.cos
 import kotlin.math.floor
-import kotlin.math.ln
-import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.math.tan
@@ -117,7 +112,8 @@ class ToolsActivity : AppCompatActivity() {
     // --- Метроном СЛР 110 уд/хв ---
     private fun addMetronome(root: LinearLayout) {
         val label = TextView(this).apply { text = getString(R.string.metronome_110) }
-        val toggle = btn(getString(R.string.tool_start)) {
+        lateinit var toggle: Button
+        toggle = btn(getString(R.string.tool_start)) {
             metronomeRunning = !metronomeRunning
             toggle.text = getString(if (metronomeRunning) R.string.tool_stop else R.string.tool_start)
             if (metronomeRunning) startMetronome() else stopMetronome()
@@ -207,15 +203,20 @@ class ToolsActivity : AppCompatActivity() {
         val T = tan(latR) * tan(latR)
         val C = ep2 * cos(latR) * cos(latR)
         val A = cos(latR) * (lonR - lonOrR)
-        val M = a * ((1 - e2 / 4 - 3 * e2.pow(2) / 64 - 5 * e2.pow(3) / 256) * latR
-            - (3 * e2 / 8 + 3 * e2.pow(2) / 32 + 45 * e2.pow(3) / 1024) * sin(2 * latR)
-            + (15 * e2.pow(2) / 256 + 45 * e2.pow(3) / 1024) * sin(4 * latR)
-            - (35 * e2.pow(3) / 3072) * sin(6 * latR))
-        val easting = k0 * N * (A + (1 - T + C) * A.pow(3) / 6
-            + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * A.pow(5) / 120) + 500000.0
-        var northing = k0 * (M + N * tan(latR) * (A * A / 2
-            + (5 - T + 9 * C + 4 * C * C) * A.pow(4) / 24
-            + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * A.pow(6) / 720))
+        val M = a * ((1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 * e2 * e2 / 256) * latR
+            - (3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * e2 * e2 * e2 / 1024) * sin(2 * latR)
+            + (15 * e2 * e2 / 256 + 45 * e2 * e2 * e2 / 1024) * sin(4 * latR)
+            - (35 * e2 * e2 * e2 / 3072) * sin(6 * latR))
+        val A2 = A * A
+        val A3 = A2 * A
+        val A4 = A2 * A2
+        val A5 = A4 * A
+        val A6 = A4 * A2
+        val easting = k0 * N * (A + (1 - T + C) * A3 / 6
+            + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * A5 / 120) + 500000.0
+        var northing = k0 * (M + N * tan(latR) * (A2 / 2
+            + (5 - T + 9 * C + 4 * C * C) * A4 / 24
+            + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * A6 / 720))
         if (lat < 0) northing += 10000000.0
         val letter = if (lat >= 0) 'N' else 'S'
         return "UTM $zone$letter  ${easting.toInt()} E  ${northing.toInt()} N"
