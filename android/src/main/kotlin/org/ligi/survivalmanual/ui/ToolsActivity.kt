@@ -63,6 +63,11 @@ class ToolsActivity : AppCompatActivity() {
 
         root.addView(sectionTitle(getString(R.string.tool_checklists)))
         addChecklists(root)
+
+        root.addView(sectionTitle(getString(R.string.mesh_chat)))
+        root.addView(btn(getString(R.string.mesh_chat)) {
+            startActivity(android.content.Intent(this, MeshChatActivity::class.java))
+        })
     }
 
     private fun sectionTitle(text: String): TextView = TextView(this).apply {

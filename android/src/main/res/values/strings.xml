@@ -51,6 +51,19 @@
     <string name="checklist_auto">Автомобіль</string>
     <string name="checklist_position">Позиція</string>
 
+    <string name="mesh_chat">Mesh-чат (PoC, офлайн)</string>
+    <string name="mesh_hint">Повідомлення або STATUS:…</string>
+    <string name="mesh_send">Надіслати</string>
+    <string name="mesh_connect">Підключитись (Bluetooth)</string>
+    <string name="mesh_statuses">Швидкі статуси:</string>
+    <string name="mesh_no_bt">Bluetooth недоступний</string>
+    <string name="mesh_no_paired">Немає спарованих пристроїв — спершу спарьте в налаштуваннях Bluetooth</string>
+    <string name="mesh_connecting">Підключення до %1$s…</string>
+    <string name="mesh_connected">Підключено. Обмін офлайн.</string>
+    <string name="mesh_fail">Помилка: %1$s</string>
+    <string name="mesh_not_connected">Не підключено</string>
+    <string name="mesh_send_fail">Не надіслано: %1$s</string>
+
     <!-- Друк -->
     <string name="print">Друк</string>
     <string name="print_all">Друк (усе)</string>
