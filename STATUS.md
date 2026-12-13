@@ -4,6 +4,13 @@
 **Версія:** v3 · цифрова екосистема
 **Головний конструктор-архітектор:** команда проєкту «Арес»
 
+## Встановлення / доступ до v3
+
+- 🌐 **Сайт v3:** https://ares1bat.github.io/ares-160-ombr/
+- 🔧 **Встановлення GitHub App (Mistral) для керування репозиторіями:** https://github.com/apps/mistralai/installations/new
+- 📦 **Репозиторій довідника:** https://github.com/Aleks-NFT/Ares-app
+- 📦 **Репозиторій сайту:** https://github.com/ares1bat/ares-160-ombr
+
 ---
 
 ## Загальний стан
