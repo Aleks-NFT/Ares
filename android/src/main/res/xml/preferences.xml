@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ListPreference
+        android:defaultValue="auto"
+        android:entries="@array/night_modes"
+        android:entryValues="@array/nightmode_keys"
+        android:key="@string/preference_key_nightmode"
+        android:summary="@string/preference_daynight_summary"
+        android:title="@string/preference_daynight_title"
+        app:iconSpaceReserved="false" />
+
+    <ListPreference
+        android:defaultValue="2"
+        android:entries="@array/font_sizes"
+        android:entryValues="@array/font_sizes_values"
+        android:key="@string/preference_key_fontsize"
+        android:summary="@string/preference_fontsize_summary"
+        android:title="@string/preference_fontsize_title"
+        app:iconSpaceReserved="false" />
+
+    <!--SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="@string/preference_key_select_text"
+        android:summary="@string/preference_select_text_summary"
+        android:title="@string/preference_select_text_title"
+        app:iconSpaceReserved="false" />
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="@string/preference_key_edittoggle"
+        android:summary="@string/preference_edit_summary"
+        android:title="@string/allow_edit"
+        app:iconSpaceReserved="false" /-->
+
+</PreferenceScreen>
