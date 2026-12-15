@@ -1,0 +1,22 @@
+# Нормалізація переносів рядків (15.12.2026)
+* text=auto
+
+# Скрипти
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+gradlew.bat text eol=crlf
+
+# Бінарні файли
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.jar binary
+*.apk binary
+*.zip binary
+*.pdf binary

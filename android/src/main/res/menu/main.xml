@@ -9,6 +9,12 @@
         app:showAsAction="always|collapseActionView" />
 
     <item
+        android:id="@+id/menu_tools"
+        android:icon="@drawable/ic_flash_on"
+        android:title="@string/tools"
+        app:showAsAction="ifRoom" />
+
+    <item
         android:id="@+id/menu_settings"
         android:icon="@drawable/ic_settings"
         android:title="@string/settings"

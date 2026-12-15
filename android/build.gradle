@@ -16,8 +16,8 @@ android {
         applicationId "ua.ares1bat.aresmanual"
         minSdkVersion 21
         targetSdkVersion 34
-        versionCode 503
-        versionName "0.3-ares"
+        versionCode 504
+        versionName "0.3.1"
 
         vectorDrawables.useSupportLibrary = true
         archivesBaseName = "AresManual-UA-$versionName"
