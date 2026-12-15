@@ -17,4 +17,7 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
-      - run: ./gradlew lint
+      - name: Ensure gradlew is runnable
+        run: chmod +x ./gradlew
+
+      - run: bash ./gradlew lint
