@@ -1,8 +1,8 @@
 ### Про цей застосунок
 
-**«Арес. Посібник виживання» (демо, v0.2/v0.3)** — адаптація відкритого застосунку [Survival Manual](https://github.com/ligi/SurvivalManual) (автор — **ligi** та спільнота) для умов війни в Україні та для військовослужбовців 160 ОМБр: текст перекладено й переписано українською, додано розділи про проєкт «Арес», безпеку від дронів, мінну небезпеку, погода й небезпеки, повітряну тривогу, блекаут, тривожну валізу та екстрені номери.
+**Посібник виживання UA (демо, v0.1)** — адаптація відкритого застосунку [Survival Manual](https://github.com/ligi/SurvivalManual) (автор — **ligi** та спільнота) для умов війни в Україні: відібрано найбільш корисні розділи (демо-набір), текст перекладено й переписано українською, додано розділи про повітряну тривогу, мінну небезпеку, блекаут, тривожну валізу та екстрені номери.
 
-Вихідний код: [github.com/ares1bat/SurvivalManual-UA](https://github.com/ares1bat/SurvivalManual-UA) · сайт проєкту: [ares1bat.github.io/ares-160-ombr](https://ares1bat.github.io/ares-160-ombr/)
+Вихідний код: [github.com/ares1bat/SurvivalManual-UA](https://github.com/ares1bat/SurvivalManual-UA)
 
 ### Джерела
 
@@ -27,13 +27,12 @@
 - АрміяInform: [Як не стати мішенню для FPV-дрона](https://armyinform.com.ua/2026/10/16/yak-ne-staty-mishennyu-dlya-fpv-drona-v-armiya-zapustyly-novyj-kurs-dlya-vijskovyh/).
 - Сили ТрО ЗСУ: [Вберегтися від ворожих дронів: поради піхоті](https://tro.mil.gov.ua/vberegtysya-vid-vorozhyh-droniv-porady-pihoti/) (2023).
 - Радіо Свобода (Донбас Реалії): [Двобій із FPV-дроном](https://www.radiosvoboda.org/a/fpv-dron-proty-pikhotyntsya-shcho-robyty/33400933.html).
-- ДСНС: [Міна-пелюстка: що потрібно знати](https://nmc.dsns.gov.ua/kyiv/news/ostanni-novini/mina-peliustka-shho-potribno-znati); [Мінування за допомогою дронів](https://nmc.dsns.gov.ua/ks/news/ostanni-novini/minuvannia-za-dopomogoiu-droniv-pravila-bezpecnogo-peresuvannia-vzimku); рекомендації — [dsns.gov.ua](https://dsns.gov.ua/).
+- ДСНС: [Міна-пелюстка: що потрібно знати](https://nmc.dsns.gov.ua/kyiv/news/ostanni-novini/mina-peliustka-shho-potribno-znati); [Мінування за допомогою дронів](https://nmc.dsns.gov.ua/ks/news/ostanni-novini/minuvannia-za-dopomogoiu-droniv-pravila-bezpecnogo-peresuvannia-vzimku).
 - Проєкт «Арес»: [ares1bat.github.io/ares-160-ombr](https://ares1bat.github.io/ares-160-ombr/).
 
-### Джерела розділу «Погода та небезпеки»
-
-- УкрГМЦ: прогноз і штормові попередження — [meteo.gov.ua](https://www.meteo.gov.ua/); застосунок «цеПогода».
-- Мапи повітряних тривог і рівнів небезпеки: [alerts.in.ua](https://alerts.in.ua/) (API — [devs.alerts.in.ua](https://devs.alerts.in.ua/)), [mapa.ua](https://mapa.ua/).
-- МОУ, повернення з СЗЧ: [szch.army.gov.ua](https://szch.army.gov.ua/), гарячі лінії 1512 / 1519.
-
 > Розділ про дрони — демо, збірка з відкритих джерел, не перевірена інструктором чи медиком.
+
+### Нові розділи v0.3 (демо, з відкритих джерел — ДСНС, МОЗ, CERT-UA; потребують перевірки фахівцем)
+
+- РХБ-захист, Цифрова безпека у війні, Евакуація, Дисципліна зв'язку, Спека, Перші 60 секунд — збірка з відкритих пам'яток ДСНС/МОЗ та публічних рекомендацій.
+- Доповнення: час турнікета й тест FAST (Medicine), генератори/чадний газ (Blackout), натовп (AirRaid), вразливі групи (Psychology).

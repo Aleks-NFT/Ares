@@ -7,8 +7,14 @@
     <string name="introduction">Вступ</string>
     <string name="ares">Проєкт «Арес» · 1512</string>
     <string name="drones">Безпека від дронів</string>
-    <string name="air_raid">Обстріли й повітряна тривога</string>
+    <string name="first60">Перші 60 секунд</string>
+    <string name="cbrn">РХБ-захист</string>
+    <string name="digital_security">Цифрова безпека у війні</string>
+    <string name="evacuation">Евакуація</string>
+    <string name="comms_discipline">Дисципліна зв\'язку</string>
+    <string name="heat">Спека</string>
     <string name="weather">Погода та небезпеки</string>
+    <string name="air_raid">Обстріли й повітряна тривога</string>
     <string name="mines">Мінна небезпека</string>
     <string name="basic_medicine">Домедична допомога (MARCH)</string>
     <string name="kits">Тривожна валіза (цивільним)</string>
@@ -22,6 +28,42 @@
     <string name="signaling">Сигнали</string>
     <string name="credits">Джерела та ліцензія</string>
     <string name="appendix">Додатки</string>
+
+    <string name="tools">Інструменти (офлайн)</string>
+    <string name="tool_tourniquet">Таймер турнікета</string>
+    <string name="tool_metronome">Метроном СЛР</string>
+    <string name="tool_cards">Картки швидкого доступу</string>
+    <string name="tool_utm">Калькулятор UTM</string>
+    <string name="tool_checklists">Чеклісти готовності</string>
+    <string name="tool_start">Старт</string>
+    <string name="tool_stop">Стоп</string>
+    <string name="tool_reset">Скинути</string>
+    <string name="tool_calculate">Обчислити</string>
+    <string name="tourniquet_time_recorded">Час накладання турнікета зафіксовано. Запишіть його також маркером на лобі пораненого.</string>
+    <string name="tourniquet_hint">При масивній кровотечі на кінцівці накладіть сертифікований турнікет «високо і туго» та зафіксуйте час.</string>
+    <string name="metronome_110">Темп компресій СЛР: ~110 ударів/хв (30:2)</string>
+    <string name="card_morse">Азбука Морзе</string>
+    <string name="card_nato">Радіоалфавіт НАТО</string>
+    <string name="card_beaufort">Шкала Бофорта</string>
+    <string name="card_distress">Сигнали лиха</string>
+    <string name="utm_error">Невірні координати (широта −80…84, довгота −180…180)</string>
+    <string name="checklist_home">Дім</string>
+    <string name="checklist_kit">Тривожна валіза</string>
+    <string name="checklist_auto">Автомобіль</string>
+    <string name="checklist_position">Позиція</string>
+
+    <string name="mesh_chat">Mesh-чат (PoC, офлайн)</string>
+    <string name="mesh_hint">Повідомлення або STATUS:…</string>
+    <string name="mesh_send">Надіслати</string>
+    <string name="mesh_connect">Підключитись (Bluetooth)</string>
+    <string name="mesh_statuses">Швидкі статуси:</string>
+    <string name="mesh_no_bt">Bluetooth недоступний</string>
+    <string name="mesh_no_paired">Немає спарованих пристроїв — спершу спарьте в налаштуваннях Bluetooth</string>
+    <string name="mesh_connecting">Підключення до %1$s…</string>
+    <string name="mesh_connected">Підключено. Обмін офлайн.</string>
+    <string name="mesh_fail">Помилка: %1$s</string>
+    <string name="mesh_not_connected">Не підключено</string>
+    <string name="mesh_send_fail">Не надіслано: %1$s</string>
 
     <!-- Друк -->
     <string name="print">Друк</string>
