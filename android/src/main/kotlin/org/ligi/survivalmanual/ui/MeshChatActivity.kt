@@ -1,6 +1,7 @@
 package org.ligi.survivalmanual.ui
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothSocket
@@ -109,6 +110,8 @@ class MeshChatActivity : AppCompatActivity() {
         logView.text = log.toString()
     }
 
+    // Дозволи Bluetooth перевіряються в hasPerms() нижче; lint цього не бачить.
+    @SuppressLint("MissingPermission")
     private fun connect() {
         val adapter = BluetoothAdapter.getDefaultAdapter()
         if (adapter == null) { appendLog(getString(R.string.mesh_no_bt)); return }
