@@ -26,12 +26,15 @@ jobs:
       
       - uses: gradle/actions/setup-gradle@v3
 
+      - name: Ensure gradlew is runnable
+        run: chmod +x ./gradlew
+
       - name: run tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
           arch: x86_64
           api-level: 34
-          script: ./gradlew connectedCheck
+          script: bash ./gradlew connectedCheck
         env:
           API_LEVEL: 34
 
