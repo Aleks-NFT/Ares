@@ -42,6 +42,8 @@ class TheSurvivalContent {
                     .map { element -> element.getTextInNode(tested).toString() }
                     .filter { link -> !link.startsWith("#") }
                     .filter { link -> !link.startsWith("http") }
+                    .filter { link -> !link.startsWith("tel:") }
+                    .filter { link -> !link.startsWith("mailto:") }
                     .filter { link -> !link.endsWith(".vd") }
                     .filter { link -> !survivalContent.hasFile(link) }
                     .filterNot { link -> survivalContent.getMarkdown(link) != null && titleResByURLMap.containsKey(link) }
