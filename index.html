@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Арес — офлайн-довідник виживання для захисника</title>
-<meta name="description" content="«Арес. Посібник виживання» — офлайн-застосунок для піхотинця: безпека від дронів, домедична допомога MARCH, мінна небезпека, погода й тривоги. Проєкт 1 МБ «Арес» 160 ОМБр.">
-<meta property="og:title" content="Арес — офлайн-довідник виживання">
-<meta property="og:description" content="Працює без інтернету, без дозволів і без стеження. Військовим 160 ОМБр — і кожному, хто хоче вижити.">
-<meta property="og:image" content="assets/banner.png">
+<title>Арес — офлайн-посібник виживання · Проєкт «Арес»</title>
+<meta name="description" content="«Арес. Посібник виживання» v0.3.1 — офлайн-застосунок для Android: 23 розділи, інструменти й Mesh-чат. Проєкт «Арес», 1 МБ 160 ОМБр ЗСУ.">
+<meta property="og:title" content="Арес — офлайн-посібник виживання">
+<meta property="og:description" content="v0.3.1 · 23 розділи без інтернету. Поруч — вакансії, повернення з СЗЧ і вступ з-за кордону в екосистемі Проєкту «Арес».">
+<meta property="og:image" content="https://aleks-nft.github.io/Ares-app/assets/icon_512.png">
+<meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="android/src/main/res/drawable-nodpi/ares_chevron.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,122 +16,206 @@
 <style>
 :root{--bg:#0A0A0B;--bg2:#121214;--gold:#EA9A32;--gold2:#FBD373;--red:#B50E10;--red2:#D91313;--txt:#E8E6E3;--mut:#9b9791;--line:#26262a}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;overflow-wrap:break-word}
 h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;letter-spacing:.02em}
 a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 header{position:sticky;top:0;z-index:9;background:rgba(10,10,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:24px;height:64px}
+.nav{display:flex;align-items:center;gap:18px 24px;min-height:64px;flex-wrap:wrap;padding:8px 0}
 .nav img{height:40px;width:auto}
 .nav .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--txt)}
 .nav .brand b{font-family:Oswald;font-size:20px;letter-spacing:.14em}
 .nav .brand span{color:var(--mut);font-size:12px;display:block;line-height:1.2}
-.nav .links{margin-left:auto;display:flex;gap:20px}
+.nav .links{margin-left:auto;display:flex;gap:16px 18px;flex-wrap:wrap}
 .nav .links a{color:var(--mut);text-decoration:none;font-size:14px}
 .nav .links a:hover{color:var(--gold2)}
-.btn{display:inline-block;padding:14px 26px;border-radius:4px;text-decoration:none;font-weight:600;font-size:15px;transition:.2s}
+.btn{display:inline-block;padding:14px 22px;border-radius:4px;text-decoration:none;font-weight:600;font-size:15px;transition:.2s}
 .btn-gold{background:var(--gold);color:#151310}
 .btn-gold:hover{background:var(--gold2)}
 .btn-ghost{border:1px solid var(--line);color:var(--txt)}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
-.hero{padding:88px 0 72px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:
- radial-gradient(1000px 400px at 80% -10%,rgba(234,154,50,.13),transparent 60%),
- radial-gradient(800px 300px at 10% 110%,rgba(181,14,16,.12),transparent 60%)}
-.hero .tag{color:var(--gold);font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
-.hero h1{font-size:clamp(38px,6vw,64px);margin:14px 0 18px;line-height:1.08}
+.hero{padding:72px 0 56px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:
+ radial-gradient(1000px 420px at 80% -10%,rgba(234,154,50,.14),transparent 60%),
+ radial-gradient(800px 320px at 8% 110%,rgba(181,14,16,.12),transparent 60%);scroll-margin-top:96px}
+.hero .tag{color:var(--gold);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.hero h1{font-size:clamp(34px,5.4vw,60px);margin:14px 0 18px;line-height:1.08;max-width:18ch}
 .hero h1 em{font-style:normal;color:var(--gold)}
-.hero p.lead{color:var(--mut);font-size:19px;max-width:640px}
-.hero .cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
-.hero .meta{margin-top:22px;color:var(--mut);font-size:13px}
+.hero p.lead{color:var(--mut);font-size:18.5px;max-width:680px}
+.hero .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero .meta{margin-top:22px}
 .badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 12px;margin:4px 6px 0 0;font-size:12.5px;color:var(--mut)}
-section{padding:72px 0;border-bottom:1px solid var(--line)}
+.paths{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.paths a{text-decoration:none;color:var(--txt);border:1px solid var(--line);background:rgba(18,18,20,.72);border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.35}
+.paths a:hover{border-color:var(--gold);color:var(--gold2)}
+.paths a small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+section{padding:64px 0;border-bottom:1px solid var(--line);scroll-margin-top:96px}
 .kicker{color:var(--gold);font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
-h2{font-size:clamp(26px,4vw,38px);margin-bottom:18px}
-.lead{color:var(--mut);max-width:720px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:36px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:22px}
-.card h3{font-size:17px;margin-bottom:8px;color:var(--gold2)}
+h2{font-size:clamp(26px,4vw,38px);margin-bottom:14px;line-height:1.15}
+h2 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--mut);max-width:740px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px}
+a.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;min-height:100%}
+a.card:hover{border-color:var(--gold)}
+.card h3{font-size:18px;margin-bottom:8px;color:var(--gold2)}
 .card p{color:var(--mut);font-size:14.5px}
+.card .go{margin-top:auto;padding-top:14px;color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.04em}
 .card .n{font-family:Oswald;color:var(--gold);font-size:15px;letter-spacing:.1em;display:block;margin-bottom:6px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px;align-items:center}
-@media(max-width:820px){.split{grid-template-columns:1fr}}
-.split img{width:100%;border:1px solid var(--line);border-radius:10px}
-ul.check{list-style:none;margin-top:22px}
-ul.check li{padding:9px 0 9px 30px;position:relative;color:var(--txt);font-size:15.5px}
+.note{margin-top:14px;color:var(--mut);font-size:13.5px;max-width:760px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:28px;align-items:center}
+.split.emblem{grid-template-columns:minmax(180px,260px) 1fr}
+.split img{width:100%;height:auto;border:none;border-radius:12px;display:block}
+ul.check{list-style:none;margin-top:8px}
+ul.check li{padding:8px 0 8px 28px;position:relative;color:var(--txt);font-size:15.5px}
 ul.check li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
 ul.cross li::before{content:"✕";color:var(--red2)}
-.steps{counter-reset:s;margin-top:36px;display:grid;gap:14px}
-.step{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:18px}
-.step b{font-family:Oswald;font-size:26px;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:6px 12px;font-size:13.5px;color:var(--txt)}
+.steps{margin-top:28px;display:grid;gap:12px}
+.step{display:grid;grid-template-columns:108px 1fr;gap:16px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.step.now{border-color:rgba(234,154,50,.65)}
+.step b{font-family:Oswald;font-size:22px;color:var(--gold);line-height:1.1}
+.step .when{display:block;margin-top:4px;color:var(--mut);font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.step h3{font-size:18px;margin-bottom:4px}
 .step p{color:var(--mut);font-size:14.5px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:36px}
-.stat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:22px;text-align:center}
-.stat b{font-family:Oswald;font-size:34px;color:var(--gold);display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:18px 12px;text-align:center}
+.stat b{font-family:Oswald;font-size:32px;color:var(--gold);display:block;line-height:1.1}
 .stat span{color:var(--mut);font-size:13px}
-footer{padding:56px 0;color:var(--mut);font-size:14px}
-footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
-@media(max-width:700px){footer .cols{grid-template-columns:1fr}}
+footer{padding:48px 0 56px;color:var(--mut);font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px}
 footer a{color:var(--gold2);text-decoration:none}
+footer a:hover{color:var(--gold)}
 footer h4{color:var(--txt);font-family:Oswald;letter-spacing:.08em;margin-bottom:10px;font-size:15px}
-.warn{border-left:3px solid var(--red2);background:var(--bg2);border-radius:0 8px 8px 0;padding:16px 20px;margin-top:28px;color:var(--mut);font-size:14px}
+footer p+p{margin-top:10px}
+.warn{border-left:3px solid var(--red2);background:var(--bg2);border-radius:0 8px 8px 0;padding:14px 18px;margin-top:22px;color:var(--mut);font-size:14px}
+@media(max-width:820px){
+  .split{grid-template-columns:1fr}
+  .split.emblem{grid-template-columns:1fr}
+  .split img{width:min(220px,64%)}
+  .stats{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .wrap{padding:0 16px}
+  .nav{align-items:flex-start}
+  .nav .links{margin-left:0;width:100%;gap:10px 14px}
+  .nav .links a.wide{display:none}
+  .hero{padding:36px 0 32px}
+  .hero p.lead{font-size:16.5px}
+  .hero .cta .btn{flex:1 1 calc(50% - 12px);text-align:center}
+  .hero .cta .btn-gold{flex-basis:100%}
+  section{padding:44px 0;scroll-margin-top:132px}
+  .hero{scroll-margin-top:132px}
+  .step{grid-template-columns:1fr;gap:6px}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top">
-      <img src="android/src/main/res/drawable-nodpi/ares_chevron.png" alt="Шеврон Арес">
+      <img src="android/src/main/res/drawable-nodpi/ares_chevron.png" alt="Шеврон «Арес»" width="37" height="40">
       <span><b>АРЕС</b><span>Посібник виживання · 1 МБ · 160 ОМБр</span></span>
     </a>
-    <nav class="links">
-      <a href="#problem">Проблема</a>
-      <a href="#features">Можливості</a>
+    <nav class="links" aria-label="Розділи сторінки">
+      <a href="#ecosystem">Екосистема</a>
+      <a href="#features">Посібник</a>
       <a href="#how">Як працює</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="https://github.com/Aleks-NFT/Ares-app">GitHub</a>
+      <a href="#roadmap">Далі</a>
+      <a class="wide" href="https://github.com/ares1bat">GitHub</a>
     </nav>
   </div>
 </header>
 
 <div class="hero" id="top">
   <div class="wrap">
-    <div class="tag">Офлайн-довідник для захисника</div>
-    <h1>Знання, що працюють<br>без зв'язку. <em>Вони вже у твоїй кишені.</em></h1>
-    <p class="lead">«Арес. Посібник виживання» — застосунок для Android, який працює повністю без інтернету: під РЕБ, у полі, під час блекауту. Фокус — «війна дронів»: як не стати мішенню FPV, як вижити і як повернутися до служби.</p>
+    <div class="tag">Проєкт «Арес» · 1 МБ 160 ОМБр ЗСУ · v0.3.1</div>
+    <h1>Польовий довідник, який працює <em>без зв’язку.</em></h1>
+    <p class="lead">«Арес. Посібник виживання» — офлайн-застосунок для Android у цифровій екосистемі Проєкту «Арес». Двадцять три розділи про дрони, домедицину, міни, зв’язок і побут війни лишаються в кишені, коли мережі немає. Поруч — відкриті шляхи до служби: вакансії, повернення з СЗЧ і вступ з-за кордону.</p>
     <div class="cta">
-      <a class="btn btn-gold" href="https://github.com/ares1bat/SurvivalManual-UA/releases/latest">⬇ Завантажити APK</a>
-      <a class="btn btn-ghost" href="https://github.com/Aleks-NFT/Ares-app">Вихідний код</a>
-      <a class="btn btn-ghost" href="https://ares1bat.github.io/ares-160-ombr/">Проєкт «Арес» →</a>
+      <a class="btn btn-gold" href="https://github.com/ares1bat/SurvivalManual-UA/releases/tag/v0.3.1">Завантажити APK v0.3.1</a>
+      <a class="btn btn-ghost" href="#ecosystem">Екосистема</a>
+      <a class="btn btn-ghost" href="https://ares1bat.github.io/ares-160-ombr/vakansii.html">Вакансії</a>
     </div>
     <p class="meta">
+      <span class="badge">v0.3.1</span>
       <span class="badge">Android 5.0+</span>
-      <span class="badge">~7,5 МБ</span>
-      <span class="badge">0 дозволів</span>
-      <span class="badge">17 розділів</span>
+      <span class="badge">23 розділи</span>
+      <span class="badge">Інструменти</span>
+      <span class="badge">Mesh-чат · PoC</span>
+      <span class="badge">APK ≈ 7,6 МБ</span>
       <span class="badge">GPL-3.0</span>
       <span class="badge">Українською</span>
     </p>
+    <nav class="paths" aria-label="Куди йти в Проєкті «Арес»">
+      <a href="https://ares1bat.github.io/ares-160-ombr/">Сайт батальйону<small>ares-160-ombr</small></a>
+      <a href="https://ares1bat.github.io/ares-160-ombr/vakansii.html">106 напрямків і посад<small>пошук вакансій</small></a>
+      <a href="https://ares1bat.github.io/ares-160-ombr/szch.html">Повернення з СЗЧ<small>рекомендаційний лист</small></a>
+      <a href="https://ares1bat.github.io/ares-160-ombr/abroad.html">Вступ з-за кордону<small>Український легіон</small></a>
+      <a href="https://github.com/ares1bat">GitHub екосистеми<small>github.com/ares1bat</small></a>
+    </nav>
   </div>
 </div>
 
+<section id="ecosystem">
+  <div class="wrap">
+    <div class="kicker">Проєкт «Арес»</div>
+    <h2>Один батальйон. Відкрита екосистема.</h2>
+    <p class="lead">1 механізований батальйон «Арес» 160 ОМБр ЗСУ пояснює законні шляхи служби і тримає поруч цей польовий довідник. Перша розмова — анонімна, без ПІБ. За повернення чи вступ гроші не просять. Якщо просять — це не «Арес».</p>
+    <div class="grid">
+      <a class="card" href="https://ares1bat.github.io/ares-160-ombr/">
+        <h3>Сайт батальйону</h3>
+        <p>Головна рекрутингу: два шляхи служби, про батальйон, відповіді на страхи і форма заявки.</p>
+        <span class="go">Відкрити сайт →</span>
+      </a>
+      <a class="card" href="https://ares1bat.github.io/ares-160-ombr/vakansii.html">
+        <h3>Вакансії</h3>
+        <p>106 напрямків і посад, пошук і фільтри. Грошове забезпечення — до 460&nbsp;000 грн/міс.</p>
+        <span class="go">Відкрити пошук посад →</span>
+      </a>
+      <a class="card" href="https://ares1bat.github.io/ares-160-ombr/szch.html">
+        <h3>Повернення з СЗЧ</h3>
+        <p>Гаряча лінія МОУ 1512. Якщо командування погодить, частина може надати рекомендаційний лист — письмову згоду розглянути службу.</p>
+        <span class="go">Кроки повернення →</span>
+      </a>
+      <a class="card" href="https://ares1bat.github.io/ares-160-ombr/abroad.html">
+        <h3>З-за кордону</h3>
+        <p>Вступ через Український легіон. Офіційну заявку подають на legion.army.gov.ua; сторінка проєкту пояснює маршрут.</p>
+        <span class="go">Відкрити маршрут →</span>
+      </a>
+      <a class="card" href="https://github.com/ares1bat">
+        <h3>GitHub екосистеми</h3>
+        <p>Відкриті репозиторії організації ares1bat: сайт батальйону і польовий посібник з релізами APK.</p>
+        <span class="go">Відкрити організацію →</span>
+      </a>
+      <a class="card" href="https://github.com/ares1bat/SurvivalManual-UA/releases/tag/v0.3.1">
+        <h3>Цей посібник · v0.3.1</h3>
+        <p>Актуальний APK і вихідний код лінії застосунку. У цьому репозиторії релізів немає — беріть збірку з SurvivalManual-UA.</p>
+        <span class="go">Реліз v0.3.1 →</span>
+      </a>
+    </div>
+    <p class="note">Суми грошового забезпечення орієнтовні й залежать від умов виконання завдань, посади та звання. На сайті вакансій стеля показаної суми — 460&nbsp;000 грн/міс. Кількість місць, розташування і склад підрозділів тут не публікуються.</p>
+  </div>
+</section>
+
 <section id="problem">
   <div class="wrap">
-    <div class="kicker">Проблема</div>
-    <h2>Людина не може пам'ятати все.<br>Особливо — під стресом.</h2>
-    <p class="lead">Влучання FPV, звук «пелюстки» в траві, переохолодження, тривога — на рішення є секунди. Пам'ять під стресом підводить, інтернет в окопі відсутній, а звичайні застосунки вимагають мережі й збирають дані.</p>
+    <div class="kicker">Навіщо посібник</div>
+    <h2>Під стресом пам’ять не тримає чекліст.</h2>
+    <p class="lead">FPV, «пелюстка» в траві, холод, повітряна тривога — на рішення є секунди. Зв’язку в полі може не бути, а загальні застосунки просять мережу й написані не про цю війну.</p>
     <div class="split">
-      <div>
-        <ul class="check cross">
-          <li>Google/чат-боти — потрібен інтернет, якого в полі немає</li>
-          <li>Відеокурси — не пошукаєш під обстрілом за 5 секунд</li>
-          <li>Пам'ятки в PDF — губляться між сотнями файлів</li>
-          <li>Загальні застосунки — англійською, не про нашу війну, з рекламою і телеметрією</li>
-        </ul>
-      </div>
+      <ul class="check cross">
+        <li>Пошук і чат-боти мовчать без інтернету</li>
+        <li>Відеокурс не відкриєш за кілька секунд під обстрілом</li>
+        <li>PDF губиться серед файлів на телефоні</li>
+        <li>Чужі довідники — іншою мовою і не про наші загрози</li>
+      </ul>
       <div class="card">
-        <h3>Наша відповідь</h3>
-        <p>Один офлайн-застосунок, зібраний під реальні загрози українського фронту: дрони, міни, обстріли, холод — і шлях назад до служби для тих, хто в СЗЧ.</p>
+        <h3>Що зібрано у v0.3.1</h3>
+        <p>Один офлайн-довідник українською: 23 розділи, окремі інструменти (турнікет, СЛР, картки, UTM, чеклісти) і експериментальний Mesh-чат Bluetooth між уже спарованими пристроями. Шлях назад до служби — на сайті Проєкту «Арес», не всередині APK.</p>
       </div>
     </div>
   </div>
@@ -138,22 +223,48 @@ footer h4{color:var(--txt);font-family:Oswald;letter-spacing:.08em;margin-bottom
 
 <section id="features">
   <div class="wrap">
-    <div class="kicker">Що всередині</div>
-    <h2>17 розділів. Головний — <em style="font-style:normal;color:var(--gold)">«Війна дронів».</em></h2>
+    <div class="kicker">Посібник v0.3.1</div>
+    <h2>23 розділи. Окремо — <em>інструменти й чат.</em></h2>
+    <p class="lead">Порядок як у меню застосунку. Інструменти і Mesh-чат — не розділи, а окремі екрани.</p>
+    <ol class="chips">
+      <li>Вступ</li>
+      <li>Перші 60 секунд</li>
+      <li>Проєкт «Арес» · 1512</li>
+      <li>Домедична допомога (MARCH)</li>
+      <li>Безпека від дронів</li>
+      <li>РХБ-захист</li>
+      <li>Цифрова безпека у війні</li>
+      <li>Евакуація</li>
+      <li>Дисципліна зв’язку</li>
+      <li>Спека</li>
+      <li>Погода та небезпеки</li>
+      <li>Мінна небезпека</li>
+      <li>Укриття та позиції</li>
+      <li>Обстріли й повітряна тривога</li>
+      <li>Холод і зима</li>
+      <li>Вода</li>
+      <li>Вогонь</li>
+      <li>Орієнтування без GPS</li>
+      <li>Сигнали</li>
+      <li>Психологія і стрес</li>
+      <li>Блекаут вдома (цивільним)</li>
+      <li>Тривожна валіза (цивільним)</li>
+      <li>Джерела та ліцензія</li>
+    </ol>
     <div class="grid">
-      <div class="card"><span class="n">01</span><h3>Безпека від дронів</h3><p>FPV, скиди, розвідники, оптоволокно. Маскування від тепловізора, рух, укриття, алгоритм «побачив дрон», чек-лист перед виходом.</p></div>
-      <div class="card"><span class="n">02</span><h3>Домедична допомога (MARCH)</h3><p>Турнікет, тампонада, дихальні шляхи — за протоколом TCCC, без дозувань, з наголосом на практичне відпрацювання.</p></div>
-      <div class="card"><span class="n">03</span><h3>Міни та «пелюстки»</h3><p>«Не чіпай — познач — повідом». ПФМ-1 після скидів, розтяжки, поведінка на мінному полі.</p></div>
-      <div class="card"><span class="n">04</span><h3>Погода та небезпеки</h3><p>Прогноз УкрГМЦ, тривоги, рівні небезпеки — і як вітер, туман і мороз змінюють тактику дронів.</p></div>
-      <div class="card"><span class="n">05</span><h3>Укриття, холод, вода, вогонь</h3><p>Польові навички виживання з FM 3-05.70, адаптовані під нашу зиму й зону бойових дій.</p></div>
-      <div class="card"><span class="n">06</span><h3>Проєкт «Арес» · 1512</h3><p>Гаряча лінія МОУ, анонімна заявка, Telegram, правовий статус повернення з СЗЧ — прямо з застосунку.</p></div>
-      <div class="card"><span class="n">07</span><h3>Орієнтування без GPS</h3><p>Компас, сонце, зорі — коли РЕБ глушить навігацію, а смартфон демаскує.</p></div>
-      <div class="card"><span class="n">08</span><h3>Цивільний блок</h3><p>Обстріли, блекаут, тривожна валіза — для рідних і для дому.</p></div>
+      <div class="card"><span class="n">01</span><h3>Перші 60 секунд</h3><p>Коротка картка дій на старті, одразу після вступу.</p></div>
+      <div class="card"><span class="n">02</span><h3>Безпека від дронів</h3><p>FPV, скиди, розвідники, маскування, рух і укриття. Відкриті джерела, без частот і локацій.</p></div>
+      <div class="card"><span class="n">03</span><h3>Домедична допомога</h3><p>MARCH і турнікет без дозувань ліків. Не замінює курс TCCC з інструктором.</p></div>
+      <div class="card"><span class="n">04</span><h3>РХБ, цифра, евакуація</h3><p>Нові розділи v0.3: захист, дисципліна зв’язку, спека і що взяти, коли треба йти.</p></div>
+      <div class="card"><span class="n">05</span><h3>Погода та небезпеки</h3><p>Як вітер, туман і мороз змінюють загрозу дронів і планування. Прогноз дивіться в офіційних джерелах, коли є зв’язок.</p></div>
+      <div class="card"><span class="n">06</span><h3>Міни, холод, вода, вогонь</h3><p>«Не чіпай — познач — повідом». Польові навички з FM 3-05.70, переписані під нашу зиму.</p></div>
+      <div class="card"><span class="n">07</span><h3>Інструменти</h3><p>Таймер турнікета, метроном СЛР ~110 уд/хв, картки Морзе / НАТО / Бофорта / лиха, калькулятор UTM, чеклісти дому, валізи, авто і позиції.</p></div>
+      <div class="card"><span class="n">08</span><h3>Mesh-чат · PoC</h3><p>Офлайн-чат Bluetooth лише між уже спарованими пристроями. Швидкі статуси: OK, поранений, SOS, «БК закінчується».</p></div>
     </div>
     <div class="stats">
-      <div class="stat"><b>0</b><span>дозволів у застосунку</span></div>
-      <div class="stat"><b>100%</b><span>офлайн, без телеметрії</span></div>
-      <div class="stat"><b>17</b><span>розділів</span></div>
+      <div class="stat"><b>23</b><span>розділи в меню</span></div>
+      <div class="stat"><b>немає</b><span>дозволу на інтернет</span></div>
+      <div class="stat"><b>504</b><span>versionCode v0.3.1</span></div>
       <div class="stat"><b>1512</b><span>гаряча лінія МОУ</span></div>
     </div>
   </div>
@@ -162,32 +273,56 @@ footer h4{color:var(--txt);font-family:Oswald;letter-spacing:.08em;margin-bottom
 <section id="how">
   <div class="wrap">
     <div class="kicker">Як працює</div>
-    <h2>Просто, швидко, безпечно</h2>
-    <div class="split">
-      <img src="assets/banner.png" alt="Арес — банер застосунку">
+    <h2>Офлайн-довідник. Мережа — лише якщо ви самі відкриєте посилання.</h2>
+    <div class="split emblem">
+      <img src="assets/icon_512.png" alt="Шеврон 1 механізованого батальйону «Арес» 160 ОМБр" width="512" height="512">
       <div>
         <ul class="check">
-          <li><b>Повний офлайн.</b> Жодного запиту в мережу: працює під РЕБ і блекаутом.</li>
-          <li><b>Нуль дозволів.</b> Немає геолокації, камери, мікрофона, інтернету — нічого, що може демаскувати.</li>
-          <li><b>Нічна тема за замовчуванням</b> — не світить уночі, читається в окопі.</li>
-          <li><b>Швидкий доступ.</b> Розділи — в один дотик; друк розділу або всього посібника — вбудований.</li>
-          <li><b>OPSEC by design.</b> Лише відкриті джерела, без частот, локацій і службових даних.</li>
+          <li><b>Текст посібника офлайн.</b> Дозволу INTERNET немає: під РЕБ і в блекаут розділи відкриваються з пам’яті телефона.</li>
+          <li><b>Зовнішні посилання</b> з розділів відкриваються у браузері лише тоді, коли ви їх натискаєте і мережа є.</li>
+          <li><b>Mesh-чат просить Bluetooth.</b> На Android 11 і старіших система також вимагає геолокацію, щоб показати пристрої поруч. Застосунок координати нікуди не надсилає.</li>
+          <li><b>Нічна тема за замовчуванням</b> — менше світла в темряві. Друк розділу або всього посібника вбудований.</li>
+          <li><b>Відкриті джерела.</b> Без місць розташування, без чисельності, без частот і службових даних.</li>
         </ul>
       </div>
     </div>
-    <div class="warn">⚠️ Демо-версія. Посібник має довідковий характер і не замінює статути, накази ЗСУ, рекомендації ДСНС і практичне навчання з інструктором. Розділи про медицину та дрони проходять вичитку медика й інструктора.</div>
+    <div class="warn">Демо-збірка. Посібник довідковий і не замінює статути, накази, рекомендації ДСНС і МОЗ та навчання з інструктором. Розділи про медицину, дрони й міни ще потребують вичитки фахівцями. APK релізу v0.3.1 підписаний debug-ключем, тож у системі versionName виглядає як 0.3.1-debug (7&nbsp;602&nbsp;128 байт, ≈&nbsp;7,6&nbsp;МБ). SHA-256 — в описі <a href="https://github.com/ares1bat/SurvivalManual-UA/releases/tag/v0.3.1">релізу</a>. Встановлення: Android 5.0+, за потреби дозвольте встановлення з файлу.</div>
   </div>
 </section>
 
 <section id="roadmap">
   <div class="wrap">
-    <div class="kicker">Roadmap</div>
-    <h2>Куди рухаємось</h2>
+    <div class="kicker">Стан лінії</div>
+    <h2>Що вже в збірці — і що ще план</h2>
     <div class="steps">
-      <div class="step"><b>v0.2</b><div><h3>Демо «Арес»</h3><p>Фірмовий стиль, розділ про дрони, публічний реліз APK для тестування.</p></div></div>
-      <div class="step"><b>v0.3</b><div><h3>Війна дронів + погода</h3><p>Розширений розділ дронів (чек-листи, погода), новий розділ «Погода та небезпеки», всі офіційні канали «Аресу», виправлення аудиту.</p></div></div>
-      <div class="step"><b>v1.0</b><div><h3>Повна версія</h3><p>Вичитка медика та інструктора, нові українські ілюстрації (26+6 схем за промптами з IMAGE_AUDIT), підписана release-збірка.</p></div></div>
-      <div class="step"><b>v1.x</b><div><h3>Гео-розділ</h3><p>Кешовані прогнози погоди й рівні тривог (alerts.in.ua / УкрГМЦ) — зберігаючи офлайн-first і нуль телеметрії.</p></div></div>
+      <div class="step">
+        <b>v0.2<span class="when">Було</span></b>
+        <div>
+          <h3>Демо «Арес»</h3>
+          <p>Палітра чорний / золото / червоний, шрифти Oswald і Inter, шеврон, розділи про дрони і Проєкт «Арес», публічний APK.</p>
+        </div>
+      </div>
+      <div class="step now">
+        <b>v0.3.1<span class="when">Зараз</span></b>
+        <div>
+          <h3>23 розділи, інструменти, Mesh-чат</h3>
+          <p>Поточний реліз Latest: versionName 0.3.1, versionCode 504. Додано «Перші 60 секунд», РХБ-захист, цифрову безпеку, евакуацію, дисципліну зв’язку, спеку і «Погоду та небезпеки», плюс офлайн-інструменти й Bluetooth-чат між спарованими пристроями.</p>
+        </div>
+      </div>
+      <div class="step">
+        <b>v0.4<span class="when">План</span></b>
+        <div>
+          <h3>Ще не в цій збірці</h3>
+          <p>За журналом змін: mesh як бібліотека, обмін координатами, експорт ZIM, релізний підпис і канал оновлень Obtainium.</p>
+        </div>
+      </div>
+      <div class="step">
+        <b>Далі<span class="when">Вичитка</span></b>
+        <div>
+          <h3>Повна версія тексту</h3>
+          <p>Вичитка медика й інструктора, українські ілюстрації замість схем зі старого статуту (перелік — в <a href="https://github.com/Aleks-NFT/Ares-app/blob/main/IMAGE_AUDIT.md">IMAGE_AUDIT</a>) і підписана release-збірка.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -196,8 +331,8 @@ footer h4{color:var(--txt);font-family:Oswald;letter-spacing:.08em;margin-bottom
   <div class="wrap cols">
     <div>
       <h4>АРЕС · ПОСІБНИК ВИЖИВАННЯ</h4>
-      <p>Вільний застосунок (GPL-3.0), адаптація <a href="https://github.com/ligi/SurvivalManual">Survival Manual</a> (ligi) на основі FM 3-05.70. Проєкт 1 механізованого батальйону «Арес» 160 ОМБр ЗСУ. Слава Україні!</p>
-      <p style="margin-top:14px"><span class="badge">Демо v0.3-ares</span><span class="badge">© 2026</span></p>
+      <p>Вільний застосунок (GPL-3.0), адаптація <a href="https://github.com/ligi/SurvivalManual">Survival Manual</a> (ligi) на основі FM 3-05.70. Частина Проєкту «Арес» — 1 механізований батальйон 160 ОМБр ЗСУ.</p>
+      <p><span class="badge">Демо v0.3.1</span><span class="badge">Грудень 2026</span></p>
     </div>
     <div>
       <h4>Контакти</h4>
@@ -207,11 +342,14 @@ footer h4{color:var(--txt);font-family:Oswald;letter-spacing:.08em;margin-bottom
       Е-пошта: <a href="mailto:ares.1bat@gmail.com">ares.1bat@gmail.com</a></p>
     </div>
     <div>
-      <h4>Проєкт</h4>
+      <h4>Екосистема</h4>
       <p><a href="https://ares1bat.github.io/ares-160-ombr/">Сайт «Аресу»</a><br>
-      <a href="https://github.com/Aleks-NFT/Ares-app">GitHub</a><br>
-      <a href="https://github.com/ares1bat/SurvivalManual-UA/releases/latest">Релізи / APK</a><br>
-      <a href="https://github.com/Aleks-NFT/Ares-app/blob/main/IMAGE_AUDIT.md">Аудит зображень</a></p>
+      <a href="https://ares1bat.github.io/ares-160-ombr/vakansii.html">Вакансії</a><br>
+      <a href="https://ares1bat.github.io/ares-160-ombr/szch.html">Повернення з СЗЧ</a><br>
+      <a href="https://ares1bat.github.io/ares-160-ombr/abroad.html">З-за кордону</a><br>
+      <a href="https://github.com/ares1bat">GitHub ares1bat</a><br>
+      <a href="https://github.com/Aleks-NFT/Ares-app">Репозиторій сторінки</a><br>
+      <a href="https://github.com/ares1bat/SurvivalManual-UA/releases/tag/v0.3.1">APK v0.3.1</a></p>
     </div>
   </div>
 </footer>
